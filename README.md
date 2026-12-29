@@ -40,7 +40,7 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
 ## 첫 화면 (`index.html`) — 앱 허브 · 포트폴리오
 
 2026-10-15 에 만들고 10-17 에 다시 짰다. **우리가 만든 것과, 각각 어디까지 왔는지**를 한 화면에 보여 준다.
-앞으로는 앱 개발 의뢰를 받을 때 "어디까지 만들 수 있는지" 보여 주는 포트폴리오로 키운다(연락처·의뢰 안내는 아직 없음).
+소개용이다. 의뢰용 포트폴리오로 키우는 계획은 11-15 대표가 접었다(연락처·의뢰 안내 없음).
 
 **구성:** 할 수 있는 것(기술 요약) → 카테고리 바로가기 → 카테고리별 카드.
 카드 하나 = 화면 캡처 + 한 줄 설명 + **지금**(어디까지 왔나) + 태그(종류·테스트 여부·언어) + 그 앱이 보여 주는 기술.
@@ -57,7 +57,7 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
   전체 현황은 비공개 `altair0622/control-tower` 의 `PROJECTS.md` 가 맡는다.
 - **종류는 "자기 도메인의 웹사이트가 있느냐"로 가른다** (10-17 사용자 기준):
   `웹사이트 · 도메인` — FocusTone Lab(focustonelab.com) · PriceAfter(priceafter.com) · ShadeSpot(shadespot.app) · Uncommon Plant(uncommonplant.com).
-  `웹 앱` — 사이트 없이 앱만 배포한 것: PeachPlay · Personal Color Mirror · Sprout Frame · WearCast (전부 이 도메인 밑 `/이름/`).
+  `웹 앱` — 사이트 없이 앱만 배포한 것: PeachPlay · Personal Color Mirror · Sprout Frame · WearCast · Discovery Lab (이 도메인 밑 `/이름/`), Snap to Santa(snaptosanta.pages.dev, 12-29 대표가 넣기로 정함). 뒤의 둘은 한국어만.
   처음엔 전부 "Web" 으로 뭉뚱그렸고, 다음엔 "주소가 곧 앱이냐"로 나눴다가 이 기준으로 다시 고쳤다.
   ShadeSpot 은 한국어 지인 테스트 안내(`/shadespot-intro/`)에 걸었었는데, 실제 사이트는 `shadespot.app`(영어)이다.
 - **언어는 앱을 열어서 확인한다.** 소개 문구 언어로 짐작하지 않는다 — 처음에 FocusTone Lab·PriceAfter·Personal Color Mirror 를

@@ -28,7 +28,7 @@
   h1{margin:0;font-size:1.7rem;font-weight:400;letter-spacing:-.01em}
   h1 .dot{color:var(--accent)}
   .lede p{margin:8px 0 0;color:var(--muted);font-size:1rem;max-width:34em}
-  :lang(ko) body,body:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+  :lang(ko) body,body:lang(ko){word-break:keep-all;overflow-wrap:break-word}
   .lede p.owner{margin-top:14px;padding:10px 14px;border:1px dashed var(--accent);border-radius:10px;color:var(--accent);font-size:.95rem}
   #lang{flex:none;font:inherit;font-size:.8rem;color:var(--soft);background:transparent;border:1px solid var(--line-2);
         border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -251,9 +251,9 @@
           <span class="name">ShadeSpot <span class="arrow">→</span></span>
           <span class="desc" data-ko="지도에서 주차할 자리를 탭하면 몇 시까지 그늘인지, 어느 방향으로 대야 햇빛을 덜 받는지 알려 줍니다." data-en="Tap a parking spot on the map to see how long it stays in shade, and which way to park to catch less sun.">Tap a parking spot on the map to see how long it stays in shade, and which way to park to catch less sun.</span>
           <span class="now"><b data-ko="지금" data-en="Now">Now</b><span data-ko="사이트 열림 · 지인 테스트 중" data-en="Site is up · friends-and-family testing">Site is up · friends-and-family testing</span></span>
-          <span class="ai lv0"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><b>AI</b><span data-ko="없음 — 지도와 실측 데이터로 계산" data-en="None — computed from maps and measured data">None — computed from maps and measured data</span></span>
+          <span class="ai lv0"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><b>AI</b><span data-ko="없음 — 지도와 건물 높이로 계산" data-en="None — computed from maps and building heights">None — computed from maps and building heights</span></span>
           <span class="meta"><span class="tag" data-ko="웹사이트 · shadespot.app" data-en="Website · shadespot.app">Website · shadespot.app</span><span class="tag test" data-ko="지인 테스트 중" data-en="Testing">Testing</span><span class="tag">English</span></span>
-          <span class="tech" data-ko="지도 · LiDAR 건물 높이 3,500만 동 · 그림자 계산" data-en="Maps · LiDAR heights for 35M buildings · shadow modeling">Maps · LiDAR heights for 35M buildings · shadow modeling</span>
+          <span class="tech" data-ko="지도 · 건물 약 3,500만 동(높이는 LiDAR 실측, 없는 곳은 추정) · 그림자 계산" data-en="Maps · about 35M buildings (LiDAR heights where available, estimates elsewhere) · shadow modeling">Maps · about 35M buildings (LiDAR heights where available, estimates elsewhere) · shadow modeling</span>
         </span>
       </a></li>
       <li><a class="card" id="card-snaptosanta" href="https://snaptosanta.pages.dev/" rel="noopener">

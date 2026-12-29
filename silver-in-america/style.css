@@ -1,0 +1,269 @@
+/*
+ * 우리 스타일 A1 (_team/doyun/DESIGN.md) + 이 앱 조정:
+ * 포인트색 A1 파랑 그대로 · 글자 A3 단계(본문 18 · 제목 32 — 어르신용) · 모서리 기본(카드 12 · 버튼 10)
+ * 상태색(초록·노랑·빨강)은 나감·아직·안 나감에만 쓴다. 아이콘엔 항상 글자를 같이.
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --text: #1b1d21;
+  --muted: #5f6670;
+  --line: #e3e6ea;
+  --accent: #2f6fde;
+  --on-accent: #ffffff;
+  --tint: #eaf1fd;
+  --ok: #1e6b3a;
+  --ok-bg: #e3f2e7;
+  --wait: #6b5200;
+  --wait-bg: #fbf1d0;
+  --bad: #a1261b;
+  --bad-bg: #fbe3df;
+  --flag-bg: #fff3c4;
+  --note: #2d4a8a;
+  --note-bg: #fffdf3;
+  --note-line: #c9b26b;
+  /* 큰 묶음 색 — 빨강·초록·노랑 계열은 뺌(서연 12-02: 보험 자주가 '안 나감' 빨강처럼 보임). 색은 왼쪽 띠·네모에만, 묶음 이름은 글자로 늘 같이 */
+  --c-home: #3730a3; --c-utility: #1d4ed8; --c-loan: #8a5a2b; --c-insurance: #7e22ce; --c-telecom: #64748b; --c-other: #8b93a1;
+  color-scheme: light;
+  font-size: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121316;
+    --surface: #1c1e22;
+    --text: #eceef2;
+    --muted: #a3a9b3;
+    --line: #2e3137;
+    --accent: #5b8ff0;
+    --on-accent: #0b1530;
+    --tint: #1d2a44;
+    --ok: #8fd6a4;
+    --ok-bg: #18301f;
+    --wait: #f0cf6b;
+    --wait-bg: #33290c;
+    --bad: #ff9b8f;
+    --bad-bg: #3a1a16;
+    --flag-bg: #4a3c0c;
+    --note: #b8c9f2;
+    --note-bg: #1f1d14;
+    --note-line: #6b5d2e;
+    --c-home: #a5b4fc; --c-utility: #93c5fd; --c-loan: #e0b48a; --c-insurance: #d8b4fe; --c-telecom: #cbd5e1; --c-other: #8b93a1;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  padding-bottom: 96px;
+}
+.top { background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; }
+.top h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; outline: none; }
+
+.tabs { z-index: 10;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; background: var(--bg); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabs a {
+  flex: 1; text-align: center; padding: 16px 4px; min-height: 60px;
+  color: var(--muted); text-decoration: none; font-weight: 600;
+}
+.tabs a.on { color: var(--accent); background: var(--tint); box-shadow: inset 0 3px 0 var(--accent); }
+
+h2 { font-size: 1.25rem; margin: 24px 0 8px; }
+h3 { font-size: 1rem; margin: 24px 0 8px; color: var(--muted); font-weight: 600; }
+p { margin: 8px 0; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.lead { font-weight: 700; }
+.lead.ok { color: var(--ok); }
+.lead.bad { color: var(--bad); }
+.prev-missed { color: var(--bad); border-color: var(--bad); margin: 8px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.summary { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+.summary span { padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+/* 확인까지 넷이면 폰 폭에서 한 개만 아래로 떨어지지 않게 두 줄 두 칸(12-27 다시 보기) */
+.summary.four { display: grid; grid-template-columns: 1fr 1fr; }
+.summary.four span { text-align: center; }
+@media (min-width: 521px) { .summary.four { grid-template-columns: repeat(4, auto); justify-content: start; } }
+
+.month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.month-nav strong { font-size: 1.25rem; white-space: nowrap; }
+.month-nav .btn { white-space: nowrap; }
+.month-nav .spacer { width: 80px; }
+/* 글자 200% 확대(412→206px)에서도 옆으로 밀리지 않게 */
+@media (max-width: 360px) {
+  .month-nav { flex-wrap: wrap; }
+  .month-nav .spacer { display: none; }
+}
+
+/* 묶어 보기: 통장·카드별 / 종류별 */
+.seg { display: flex; margin: 16px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button {
+  flex: 1; min-height: 48px; font: inherit; font-weight: 600; border: 0; cursor: pointer;
+  background: var(--bg); color: var(--muted);
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+.bill {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 16px; margin: 8px 0; text-align: left; font: inherit; color: inherit;
+  text-decoration: none; min-height: 64px; cursor: pointer;
+}
+.bill .who { flex: 1; min-width: 0; }
+.bill .who b { display: block; font-size: 1.1rem; }
+.bill .who span { display: block; color: var(--muted); font-size: .9rem; }
+.bill .who .co { color: var(--text); font-size: 1rem; font-weight: 600; } /* 회사 이름 — 고지서·명세서에 찍히는 이름이라 한 단계 크고 진하게(서연 12-02) */
+.bill.missed { border-color: var(--bad); border-width: 2px; }
+.bill[class*="cat-"] { border-left: 8px solid var(--cat); }
+
+/* 큰 묶음 색 */
+.cat-home { --cat: var(--c-home); } .cat-utility { --cat: var(--c-utility); } .cat-loan { --cat: var(--c-loan); }
+.cat-insurance { --cat: var(--c-insurance); } .cat-telecom { --cat: var(--c-telecom); } .cat-other { --cat: var(--c-other); }
+.cat-head { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.cat-head i { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--cat); }
+.amounts tr.grp th.cat-head { display: table-cell; color: var(--text); }
+.amounts tr.grp th.cat-head i { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.amounts tbody th.cat-row { border-left: 5px solid var(--cat); padding-left: 8px; }
+.amounts tbody th small { display: block; font-weight: 600; color: var(--text); font-size: .8rem; }
+
+.badge { flex: none; padding: 4px 10px; border-radius: 10px; font-weight: 700; white-space: nowrap; }
+.s-paid { background: var(--ok-bg); color: var(--ok); }
+.s-wait { background: var(--wait-bg); color: var(--wait); }
+.s-missed { background: var(--bad-bg); color: var(--bad); }
+.s-later { background: var(--tint); color: var(--note); } /* 상태가 아닌 안내(다음 달·수표) — 상태색과 다르게 */
+
+.btn {
+  display: block; width: 100%; min-height: 56px; margin: 12px 0;
+  border-radius: 10px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700;
+  text-align: center; text-decoration: none; padding: 12px 16px; cursor: pointer;
+}
+.btn.ghost { background: var(--bg); color: var(--accent); }
+.btn.danger { background: var(--bg); color: var(--bad); border-color: var(--bad); }
+.btn.small-btn { display: inline-block; width: auto; min-height: 48px; margin: 0; padding: 8px 16px; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 12px 0; }
+.card.warn { border-color: var(--bad); background: var(--bad-bg); }
+.card.warn ul { margin: 8px 0; padding-left: 1.2em; }
+.card.warn li { margin: 4px 0; }
+.card.todo { border-color: var(--note-line); background: var(--note-bg); }
+.card.todo li { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.card.todo li .btn { width: auto; flex: none; margin: 0; }
+
+/* 인간다움 한 스푼: 자녀가 직접 쓴 한마디 */
+.family-note {
+  background: var(--note-bg); border: 1px dashed var(--note-line); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 12px; color: var(--note);
+  font-family: "Nanum Pen Script", "Gaegu", cursive; font-size: 1.15rem;
+}
+.family-note small { display: block; color: var(--muted); font-size: .75rem; }
+.family-note small.ex { font-family: system-ui, sans-serif; font-size: .8rem; margin-bottom: 6px; font-weight: 700; }
+
+.sample-banner { background: var(--wait-bg); color: var(--wait); border-radius: 12px; padding: 8px 16px; font-size: .9rem; }
+
+/* 지난 기록: 항목 × 여섯 달 금액표 — 폰에서는 옆으로 밀고, 항목 이름 칸은 왼쪽에 고정 */
+.table-wrap { margin: 8px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.amounts { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.amounts thead th:first-child, .amounts tbody th, .amounts tfoot th { position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.amounts th, .amounts td { padding: 6px 2px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.amounts thead th { font-size: .9rem; color: var(--muted); font-weight: 600; text-align: right; }
+.amounts thead th:first-child, .amounts tbody th, .amounts tfoot th { text-align: left; width: 30%; overflow-wrap: break-word; }
+.amounts tbody th { font-weight: 600; font-size: .95rem; }
+.amounts td { text-align: right; white-space: nowrap; }
+.amounts td a { display: block; min-height: 40px; padding: 10px 1px; color: inherit; text-decoration: none; border-radius: 8px; }
+.amounts td small { display: block; font-size: .8rem; font-weight: 700; }
+.amounts td.flag a { background: var(--flag-bg); font-weight: 700; }
+.amounts td.wait { color: var(--wait); }
+.amounts td.missed { color: var(--bad); font-weight: 700; }
+.amounts td.none { color: var(--muted); }
+.amounts tr.grp th { padding-top: 16px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.amounts tfoot th, .amounts tfoot td { font-weight: 700; border-top: 2px solid var(--text); border-bottom: 0; }
+
+label { display: block; font-weight: 700; margin: 16px 0 8px; }
+input, select, textarea {
+  width: 100%; font: inherit; padding: 12px; min-height: 52px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text);
+}
+input:focus, select:focus, textarea:focus, .btn:focus-visible, .bill:focus-visible, .tabs a:focus-visible,
+.seg button:focus-visible, .amounts a:focus-visible {
+  outline: 3px solid #f0b400; outline-offset: 2px;
+}
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; min-width: 0; }
+.hint { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+.scam { border-left: 4px solid var(--bad); background: var(--surface); padding: 12px 16px; border-radius: 12px; margin: 24px 0; font-size: .95rem; }
+.list-plain { list-style: none; padding: 0; margin: 0; }
+.list-plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+
+/* 은행 다시 연결 안내 */
+.relink { border: 2px solid var(--bad); border-radius: 12px; padding: 14px 16px; margin: 12px 0; background: var(--surface); }
+.relink p { margin: 0 0 8px; }
+.amounts tfoot td small { display: block; font-size: .75rem; color: var(--bad); }
+.amounts tfoot td small.chk { color: var(--wait); } /* '확인'은 빠짐(빨강)이 아니라 확인 색(지안 12-27) */
+
+.big-q { font-size: 1.35rem; line-height: 1.5; margin: 0 0 8px; }
+
+.home-switch { margin: 0 0 16px; }
+.home-switch button { font-size: 1.1rem; font-weight: 700; }
+
+/* 앞으로 1년 세로 막대 (12-17) — 12달이 폰 폭(375px)에 스크롤 없이 들어가게(대표) */
+.ychart { margin: 8px 0 12px; }
+.ycols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; border-bottom: 2px solid var(--line); }
+.ycol { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.ybar-area { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.ylab { display: flex; flex-direction: column; align-items: center; font-size: .72rem; line-height: 1.15; margin-bottom: 3px; color: var(--text); white-space: nowrap; }
+.ylab .yname { writing-mode: vertical-rl; text-orientation: mixed; font-weight: 600; margin-bottom: 3px; max-height: 120px; overflow: hidden; }
+.yb { display: block; width: 78%; border-radius: 3px 3px 0 0; }
+.yb.big { background: var(--y-big); }
+.ystack { display: flex; flex-direction: column-reverse; width: 78%; }
+.ystack .yb { width: 100%; border-radius: 0; border-top: 2px solid var(--bg); }
+.ystack .yb:last-child { border-radius: 4px 4px 0 0; }
+.ycol .ym { text-align: center; font-weight: 700; font-size: .9rem; padding-top: 2px; line-height: 1.15; white-space: nowrap; }
+.ycol .ym small { display: block; font-size: .7rem; font-weight: 600; color: var(--muted); }
+.ylegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .95rem; }
+.ylegend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--cat); vertical-align: -2px; margin-right: 4px; }
+/* 전부 보기 색 한 벌 — dataviz validate_palette 통과(밝게: 파랑·청록·보라·주황 / 어둡게: 같은 색을 어두운 바탕용 단계로). 빨강은 '안 나감' 전용이라 막대에 안 씀 */
+:root { --y-home: #257de0; --y-loan: #00b894; --y-bills: #6a4ce2; --y-big: #f47230; }
+@media (prefers-color-scheme: dark) { :root { --y-home: #338ced; --y-loan: #00a888; --y-bills: #9887ef; --y-big: #e76624; } }
+.yg-home { --yc: var(--y-home); } .yg-loan { --yc: var(--y-loan); } .yg-bills { --yc: var(--y-bills); } .yg-big { --yc: var(--y-big); }
+.ystack .yb { background: var(--yc); }
+.ylegend span i, .ydetail span i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--yc); vertical-align: -2px; margin-right: 4px; }
+button.ycol { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+button.ycol.on { background: var(--surface); outline: 2px solid var(--accent); }
+.ydetail { background: var(--surface); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; min-height: 3.2em; line-height: 1.7; }
+.ydetail span { white-space: nowrap; margin-right: 10px; }
+
+/* 달별 금액: 옆으로 밀지 않게 촘촘히(대표 12-17). 좁은 폰에서는 글자를 조금 줄여 여섯 달이 한눈에 */
+small.unit { display: block; font-weight: 400; font-size: .75rem; }
+h3.half { margin: 18px 0 0; font-size: 1rem; color: var(--muted); }
+@media (max-width: 520px) {
+  .amounts td, .amounts thead th { font-size: .82rem; }
+  .amounts tbody th { font-size: .78rem; letter-spacing: -.02em; }
+  .amounts tbody th small { font-size: .72rem; }
+  .amounts td small { font-size: .68rem; letter-spacing: -.02em; }
+  .amounts thead th:first-child, .amounts tbody th, .amounts tfoot th { width: 24%; }
+  .amounts tfoot td { font-size: .72rem; letter-spacing: -.03em; }
+  .amounts td { padding-left: 0; padding-right: 1px; }
+  .amounts td a { padding-left: 0; padding-right: 0; }
+}
+
+/* 항목 등록의 '더 적기' — 접혀 있는 고를 수 있는 칸 (서연 12-24: 꼭 적을 것만 위에) */
+details.more { margin: 16px 0 4px; border: 1px solid var(--line, #ccc); border-radius: 12px; padding: 4px 14px; }
+details.more summary { cursor: pointer; padding: 12px 0; font-weight: 700; min-height: 44px; }
+.sample-banner .small-btn { display: block; margin-top: 8px; width: 100%; }
+
+/* '○ 확인해 주세요'는 길어서 글 아래 줄로(태오 12-26) */
+.bill .who .badge.below { display: inline-block; margin-top: 6px; font-size: .9rem; color: var(--wait); }

@@ -1,8 +1,8 @@
 # altair-research.github.io
 
 > 갱신: 2026-12-29
-> 상태: 첫 화면 = 앱 10개 소개(한/영). 12-29 소개와 화면 사진을 지금 상태로 고치고 Discovery Lab·Snap to Santa 추가(대표 승인). 앱별 'AI 의존도'는 10-22부터.
-> 다음: 맨 위에 대표가 직접 쓴 한 줄 넣기(말씀 주시면) · 1월 Snap to Santa 회고에서 접으면 그 칸도 빼기. 의뢰용 포트폴리오로 키우는 것은 11-15 접음(소개용으로만).
+> 상태: 첫 화면 = 앱 12칸 + 🔨 만드는 중 9 + 💡 아이디어 4(한/영). 12-29 대표 "전체를 다 보여주는게 나의 특징" — 다 된 것만이 아니라 진행 중인 것과 아이디어까지 보인다. PriceAfter 는 계산기와 쇼핑 딜을 둘 다.
+> 다음: **매달 첫 월요일에 고치기**(12-29 대표) · 맨 위에 대표가 직접 쓴 한 줄 넣기(말씀 주시면) · 1월 Snap to Santa 회고에서 접으면 그 칸도 빼기. 의뢰용 포트폴리오로 키우는 것은 11-15 접음(소개용으로만).
 > 막힘: 없음
 > 더 볼 곳: 이 문서 '첫 화면' 절 · `index.html` · 컨트롤 타워 `README.md`
 
@@ -53,11 +53,13 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
 **한/영:** 문구마다 `data-ko` / `data-en` 이 짝으로 있고, 처음엔 브라우저 언어로 고른다. HTML 기본값은 영어(자바스크립트가 꺼져도 읽힌다).
 
 **지켜 온 기준:**
-- **넣는 것:** 공개 주소로 열리는 앱·사이트. **안 넣는 것:** 블로그(ABAD·AEE·GDS), 비공개·진행 중·접은 프로젝트.
+- **넣는 것:** 공개 주소로 열리는 앱·사이트는 카드로, 진행 중인 것과 아이디어는 아래 두 묶음에 한 줄씩 링크 없이(12-29 대표, 전에는 뺐다). 처음 이름이 나가는 것은 대표에게 사진으로 먼저 보인다.
+  **안 넣는 것:** 블로그, 금융·매매, 회사 일, 가족 자료, 남의 가게 이름, 접은 프로젝트.
   전체 현황은 비공개 `altair0622/control-tower` 의 `PROJECTS.md` 가 맡는다.
 - **종류는 "자기 도메인의 웹사이트가 있느냐"로 가른다** (10-17 사용자 기준):
   `웹사이트 · 도메인` — FocusTone Lab(focustonelab.com) · PriceAfter(priceafter.com) · ShadeSpot(shadespot.app) · Uncommon Plant(uncommonplant.com).
-  `웹 앱` — 사이트 없이 앱만 배포한 것: PeachPlay · Personal Color Mirror · Sprout Frame · WearCast · Discovery Lab (이 도메인 밑 `/이름/`), Snap to Santa(snaptosanta.pages.dev, 12-29 대표가 넣기로 정함). 뒤의 둘은 한국어만.
+  `웹 앱` — 사이트 없이 앱만 배포한 것: PeachPlay · Personal Color Mirror · Sprout Frame · WearCast · Discovery Lab (이 도메인 밑 `/이름/`), Snap to Santa(snaptosanta.pages.dev, 12-29 대표가 넣기로 정함). 뒤의 둘은 한국어만. Silver in America(`/silver-in-america/`, 한국어).
+  PriceAfter Deals 는 비공개 앱이라 카드에 링크가 없고, 화면은 직접 만든 예시 그림이다.
   처음엔 전부 "Web" 으로 뭉뚱그렸고, 다음엔 "주소가 곧 앱이냐"로 나눴다가 이 기준으로 다시 고쳤다.
   ShadeSpot 은 한국어 지인 테스트 안내(`/shadespot-intro/`)에 걸었었는데, 실제 사이트는 `shadespot.app`(영어)이다.
 - **언어는 앱을 열어서 확인한다.** 소개 문구 언어로 짐작하지 않는다 — 처음에 FocusTone Lab·PriceAfter·Personal Color Mirror 를
@@ -67,6 +69,10 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
 **새 앱 추가:** 폰 크기(375×812)로 첫 화면을 캡처해 `assets/hub/<이름>.jpg`(가로 300px), 해당 카테고리 `<ul class="grid">` 에 카드
 `<li>` 하나. 바로가기의 개수도 고친다. 문구는 `data-ko`·`data-en` 둘 다.
 **`index.html` 을 고칠 때 `.well-known/` 은 건드리지 않는다.**
+
+**Silver in America 사본 (`silver-in-america/`):** 원본 저장소 `app/` 을 옮긴 소개용이다. 예시 자료로만 돈다.
+원본 `sw.js` 는 옮기지 않는다 — 다른 이름의 저장분을 모두 지워서, 같은 주소를 쓰는 Personal Color Mirror·Sprout Frame·PeachPlay 의 오프라인 저장분까지 지운다.
+원본 화면이 크게 바뀌면 매달 고칠 때 다시 옮긴다(서비스워커 등록과 manifest 줄은 뺀다).
 
 ## AI 의존도 (2026-10-22 추가)
 
@@ -92,6 +98,8 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
 | WearCast | 만들 때만 | 코디 이미지를 이미지 생성 도구로 만들었다(`tool/make_prompts.dart`, 디자인 문서). 앱 코드엔 AI 없음 |
 | Discovery Lab | 만들 때만 | 집 실험 그림 6장을 AI가 SVG로 그림(discovery-lab HANDOFF 11-05) |
 | Snap to Santa | 일부 기능 | '이 사진 읽기'를 누를 때만 그 사진 한 장을 이미지 인식 AI로 보냄(앱 첫 화면 안내) |
+| PriceAfter Deals | 일부 기능 | 카드 혜택을 읽어 올 때만 AI가 도움. 비교와 알림은 AI 없음 |
+| Silver in America | 없음 | AI 호출 없음 |
 | PeachPlay | 없음 | 읽어주기는 브라우저 내장 `speechSynthesis` |
 | FocusTone Lab · Uncommon Plant · Personal Color Mirror · ShadeSpot | 없음 | AI 호출·모델 없음 |
 

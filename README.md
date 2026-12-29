@@ -90,6 +90,8 @@ https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=http
 | PriceAfter | 일부 기능 | '사진으로 찾기'가 워커를 거쳐 이미지 인식 AI(Anthropic 등)로 사진을 보낸다. 바코드·직접 입력은 AI 없음 |
 | Sprout Frame | 기기 안 | `app/labelread.js` + tesseract(wasm) — 서버로 보내는 코드 없음 |
 | WearCast | 만들 때만 | 코디 이미지를 이미지 생성 도구로 만들었다(`tool/make_prompts.dart`, 디자인 문서). 앱 코드엔 AI 없음 |
+| Discovery Lab | 만들 때만 | 집 실험 그림 6장을 AI가 SVG로 그림(discovery-lab HANDOFF 11-05) |
+| Snap to Santa | 일부 기능 | '이 사진 읽기'를 누를 때만 그 사진 한 장을 이미지 인식 AI로 보냄(앱 첫 화면 안내) |
 | PeachPlay | 없음 | 읽어주기는 브라우저 내장 `speechSynthesis` |
 | FocusTone Lab · Uncommon Plant · Personal Color Mirror · ShadeSpot | 없음 | AI 호출·모델 없음 |
 
